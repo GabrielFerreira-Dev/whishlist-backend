@@ -1,11 +1,9 @@
-version: '3.8'
-
 services:
   mongo:
     image: mongo:latest
     container_name: knowletter-mongodb
     ports:
-      - "27017:27017"
+      - "27018:27017" # 27017 fica ocupada pelo serviço nativo "MongoDB Server (MongoDB)" no Windows
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: password
