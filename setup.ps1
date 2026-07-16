@@ -20,8 +20,8 @@ dotnet build
 Write-Host "`nSetup concluido com sucesso!" -ForegroundColor Green
 Write-Host "`nProximos passos:" -ForegroundColor Yellow
 Write-Host "1. Execute em terminais separados:" -ForegroundColor White
-Write-Host "   dotnet run --project src/auth" -ForegroundColor White
-Write-Host "   dotnet run --project src/core" -ForegroundColor White
+Write-Host "   dotnet run --project src/auth/api" -ForegroundColor White
+Write-Host "   dotnet run --project src/core/api" -ForegroundColor White
 Write-Host "2. Acesse: http://localhost:5001/swagger (Auth) e http://localhost:5002/swagger (Core)" -ForegroundColor White
 Write-Host "3. Visualize dados em: http://localhost:8081" -ForegroundColor White
 

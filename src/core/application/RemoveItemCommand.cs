@@ -21,7 +21,7 @@ public sealed class RemoveItemCommandHandler : ICommandHandler<RemoveItemCommand
         }
         catch (DomainException ex)
         {
-            return Result.Failure<Unit>(ex.Message, ResultErrorType.NotFound);
+            return Result.Failure<Unit>(ex.Message);
         }
 
         await _wishlistRepository.UpdateAsync(wishlist, cancellationToken);
