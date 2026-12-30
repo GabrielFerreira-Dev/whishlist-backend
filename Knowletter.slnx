@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Knowletter.Api/Knowletter.Api.csproj" />
+    <Project Path="src/Knowletter.Application/Knowletter.Application.csproj" />
+    <Project Path="src/Knowletter.Domain/Knowletter.Domain.csproj" />
+    <Project Path="src/Knowletter.Infrastructure/Knowletter.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Knowletter.Api.Tests/Knowletter.Api.Tests.csproj" />
+    <Project Path="tests/Knowletter.UnitTests/Knowletter.UnitTests.csproj" />
+  </Folder>
+</Solution>

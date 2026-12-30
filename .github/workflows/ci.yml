@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: knowletter
+          POSTGRES_PASSWORD: knowletter
+          POSTGRES_DB: knowletter
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U knowletter" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build
+      # Temporário: gera a migration inicial e a devolve como anotação, pois ainda não está versionada.
+      - if: hashFiles('src/Knowletter.Infrastructure/Persistence/Migrations/*.cs') == ''
+        run: |
+          dotnet tool install --global dotnet-ef --version '10.0.*'
+          dotnet ef migrations add Initial -p src/Knowletter.Infrastructure -s src/Knowletter.Api -o Persistence/Migrations
+          tar -C src/Knowletter.Infrastructure/Persistence -cz Migrations | base64 -w0 | fold -w 40000 |
+            awk '{ print "::notice title=migration-" NR "::" $0 }'
+          versions=$(dotnet list package | grep '>' | awk '{ print $2 "=" $NF }' | sort -u | tr '\n' ' ')
+          echo "::notice title=versions::$versions"
+          dotnet build
+      - run: |
+          set -o pipefail
+          dotnet test --no-build 2>&1 | tee test.log || {
+            grep -E "\[FAIL\]|Failed |Error Message|Assert\.|Exception" test.log | head -9 | sed 's/^/::error::/'
+            exit 1
+          }
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build

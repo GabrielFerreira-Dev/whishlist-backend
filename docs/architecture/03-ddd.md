@@ -1,3 +1,5 @@
+> **Nota:** este material de estudo descreve a primeira versão (dois serviços com MongoDB). O código atual segue o escopo de [`docs/MVP.md`](../MVP.md); a versão antiga continua no histórico do git.
+
 # Domain-Driven Design neste projeto
 
 ## Bounded Contexts: por que dois microsserviços

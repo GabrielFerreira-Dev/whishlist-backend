@@ -53,3 +53,8 @@ coverage/
 # Environment variables
 .env
 .env.local
+
+# Frontend
+node_modules/
+web/dist/
+web/.angular/
