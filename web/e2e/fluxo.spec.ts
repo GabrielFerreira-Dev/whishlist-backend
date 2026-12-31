@@ -10,8 +10,10 @@ test('organizador monta a lista e o convidado contribui', async ({ page, browser
   await page.getByLabel('Senha').fill('senha1234');
   await page.getByRole('button', { name: 'Criar conta' }).click();
 
+  await expect(page.getByRole('heading', { name: 'Meus eventos' })).toBeVisible();
   await page.getByLabel('Nome').fill('Casamento');
   await page.getByRole('button', { name: 'Criar evento' }).click();
+  await expect(page.getByRole('heading', { name: 'Casamento' })).toBeVisible();
 
   await page.getByLabel('Chave Pix').fill('ana@pix');
   await page.getByRole('button', { name: 'Salvar' }).click();
