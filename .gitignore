@@ -58,3 +58,7 @@ coverage/
 node_modules/
 web/dist/
 web/.angular/
+
+# Playwright
+web/test-results/
+web/playwright-report/
