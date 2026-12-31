@@ -1,9 +1,13 @@
 @use '@angular/material' as mat;
 
+$font: ('Segoe UI', system-ui, Roboto, Arial, sans-serif);
+
 html {
   color-scheme: light;
-  @include mat.theme((color: mat.$violet-palette, typography: Roboto, density: 0));
+  @include mat.theme((color: mat.$violet-palette, typography: (plain-family: $font, brand-family: $font), density: 0));
 }
+
+a:not([matButton]) { color: var(--mat-sys-primary); }
 
 body {
   margin: 0;

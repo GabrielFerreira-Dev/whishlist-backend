@@ -43,3 +43,13 @@ dotnet test
 ```
 
 Os testes da API precisam do PostgreSQL do `docker compose`.
+
+Fluxo completo no navegador (com o banco no ar):
+
+```bash
+dotnet build src/Knowletter.Api
+```
+
+```bash
+cd web && npx playwright install chromium && npx playwright test
+```
